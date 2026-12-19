@@ -79,6 +79,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               alt={slide.alt}
               loading={idx === 0 ? 'eager' : 'lazy'}
               decoding={idx === 0 ? 'sync' : 'async'}
+              fetchPriority={idx === 0 ? 'high' : 'low'}
               className={`h-full w-full object-cover grade-editorial ${
                 idx === heroIndex ? 'animate-ken-burns' : ''
               }`}

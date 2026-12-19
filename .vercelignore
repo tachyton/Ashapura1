@@ -1,0 +1,8 @@
+.playwright-cli
+.aistudio
+node_modules
+dist
+src/**/*.test.ts
+.env
+.env.local
+.env.*.local
