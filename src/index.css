@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #031531;
+  --color-navy-900: #051F47;
+  --color-navy-800: #0B2A59;
+  --color-navy-700: #163A6E;
+  --color-silver-100: #F0F2F5;
+  --color-silver-200: #D7DCE4;
+  --color-silver-300: #BFC7D3;
+  --color-silver-400: #93A0B4;
+  --color-ivory-50: #FAF8F5;
+  --color-ivory-100: #F6F3EE;
+  --color-ivory-200: #EBE5DC;
+  --color-walnut-400: #B68A5C;
+  --color-walnut-500: #9B6F43;
+  --color-walnut-600: #7A5430;
+  --color-ink-900: #111827;
+  --color-ink-700: #334155;
+  --color-ink-500: #5B6678;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-slow: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #051f47;
+  color: #111827;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  background-color: #f6f3ee;
+  color: #111827;
+  text-rendering: optimizeLegibility;
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-0.8%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes scrollLinePulse {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
+.animate-scroll-line {
+  animation: scrollLinePulse 2.4s var(--ease-editorial) infinite;
+}
+
+@keyframes introCurtainOut {
+  0% {
+    clip-path: inset(0% 0% 0% 0%);
+  }
+  100% {
+    clip-path: inset(0% 0% 100% 0%);
+  }
+}
+
+.intro-exit {
+  animation: introCurtainOut 520ms var(--ease-editorial) forwards;
+}
+
+/* Signature serif display treatment matching the logo */
+.font-editorial {
+  font-family: var(--font-serif);
+  text-wrap: balance;
+}
+
+/* Subtle horizontal architectural grain overlay for navy surfaces */
+.surface-navy {
+  background-color: #051f47;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(28, 66, 126, 0.45) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 100%, rgba(3, 18, 44, 0.72) 0%, transparent 55%);
+}
+
+/* Hairline silver divider echoing the logo */
+.divider-silver {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(215, 220, 228, 0.55) 18%, rgba(215, 220, 228, 0.55) 82%, transparent 100%);
+}
+
+.divider-silver-left {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(215, 220, 228, 0.65) 0%, rgba(215, 220, 228, 0.2) 70%, transparent 100%);
+}
+
+/* Hide scrollbars cleanly for horizontal editorial galleries */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle unified architectural grade so every image feels like one studio shoot */
+.grade-editorial {
+  filter: contrast(1.03) saturate(0.92) sepia(0.05);
+}
+
+/* Custom focus rings for accessibility */
+:focus-visible {
+  outline: 2px solid #9b6f43;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ken-burns,
+  .animate-scroll-line,
+  .intro-exit {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Custom cursor enabled only on fine pointers */
+@media (pointer: fine) {
+  .custom-cursor-active,
+  .custom-cursor-active a,
+  .custom-cursor-active button {
+    cursor: none;
+  }
+}
