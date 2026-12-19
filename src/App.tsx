@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   normalizeHashRoute,
   routeToHash,
@@ -12,31 +12,10 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { FloatingActions } from './components/FloatingActions';
 import { HomePage } from './pages/HomePage';
-
-// Lazy-load secondary routes so initial landing bundle on Vercel stays lean
-const ServicesPage = lazy(() =>
-  import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage }))
-);
-const PortfolioPage = lazy(() =>
-  import('./pages/PortfolioPage').then((m) => ({ default: m.PortfolioPage }))
-);
-const AboutPage = lazy(() =>
-  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
-);
-const ContactPage = lazy(() =>
-  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
-);
-
-function RouteLoadingFallback() {
-  return (
-    <div
-      className="min-h-[70vh] flex items-center justify-center surface-navy text-[#D7DCE4]"
-      aria-label="Loading page"
-    >
-      <AshapuraHouseMark className="h-10 w-10 text-[#D7DCE4]/70" />
-    </div>
-  );
-}
+import { ServicesPage } from './pages/ServicesPage';
+import { PortfolioPage } from './pages/PortfolioPage';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
 
 export default function App() {
   const [route, setRoute] = useState<AppRoute>(() =>
@@ -114,13 +93,11 @@ export default function App() {
       <Navbar activeRoute={route} onNavigate={navigate} />
 
       <main className="flex-1 w-full">
-        <Suspense fallback={<RouteLoadingFallback />}>
-          {route === '/' && <HomePage onNavigate={navigate} />}
-          {route === '/services' && <ServicesPage onNavigate={navigate} />}
-          {route === '/portfolio' && <PortfolioPage />}
-          {route === '/about' && <AboutPage onNavigate={navigate} />}
-          {route === '/contact' && <ContactPage />}
-        </Suspense>
+        {route === '/' && <HomePage onNavigate={navigate} />}
+        {route === '/services' && <ServicesPage onNavigate={navigate} />}
+        {route === '/portfolio' && <PortfolioPage />}
+        {route === '/about' && <AboutPage onNavigate={navigate} />}
+        {route === '/contact' && <ContactPage />}
       </main>
 
       <Footer onNavigate={navigate} />

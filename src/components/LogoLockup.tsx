@@ -78,7 +78,6 @@ export function RealLogoImage({ className = 'w-full max-w-md', priority = false 
       alt={`${BUSINESS.name} — ${BUSINESS.tagline}, ${BUSINESS.owner}, ${BUSINESS.ownerRole}`}
       loading={priority ? 'eager' : 'lazy'}
       decoding={priority ? 'sync' : 'async'}
-      fetchPriority={priority ? 'high' : 'auto'}
       onError={() => setFailed(true)}
       className={`block h-auto select-none object-contain ${className}`}
     />
