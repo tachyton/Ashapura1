@@ -20,8 +20,8 @@ export const BUSINESS = {
   phoneSecondaryHref: 'tel:+917350721605',
   whatsappNumber: '919764831604',
   whatsappBaseUrl: 'https://wa.me/919764831604',
-  email: 'ashapurakitchen04@gmail.com',
-  emailHref: 'mailto:ashapurakitchen04@gmail.com',
+  email: 'ashapurakitchan04@gmail.com',
+  emailHref: 'mailto:ashapurakitchan04@gmail.com',
   // GSTIN is displayed small in the footer and subtle GST trust line on About page only.
   gstin: '27AURPJ8528R1ZG',
   hoursDisplay: '10:00 AM to 10:00 PM',
